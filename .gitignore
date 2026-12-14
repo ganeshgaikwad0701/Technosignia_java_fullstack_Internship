@@ -1,0 +1,13 @@
+
+# Java compiled files
+*.class
+
+# Environment secrets
+.env
+.env.*
+
+# Logs
+*.log
+
+# IDE settings
+.vscode/
