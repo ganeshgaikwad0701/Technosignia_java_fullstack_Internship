@@ -2,6 +2,13 @@
 
 ## About
 This repository contains Java programming tasks and practical projects completed during my Java Full Stack Development Internship.
+# Day 1 – Introduction to Full Stack Development:
+-What is Full Stack Development? 
+-Frontend vs Backend vs Database 
+-Client-server architecture 
+-How a web application works 
+- Introduction to Java Full Stack Development 
+- Overview of HTML, CSS, JavaScript, React.js, Java, Spring Boot, and SQL 
 
 ## Day 2 – Java Programming Fundamentals
 - Factorial Number
