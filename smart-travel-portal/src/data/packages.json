@@ -1,0 +1,31 @@
+
+[
+  {
+    "id": 1,
+    "name": "Goa Beach Package",
+    "duration": "4 Days / 3 Nights",
+    "description": "Enjoy beaches, water sports and beautiful sunsets.",
+    "price": 8000
+  },
+  {
+    "id": 2,
+    "name": "Manali Adventure Package",
+    "duration": "5 Days / 4 Nights",
+    "description": "Explore mountains, snow and adventure activities.",
+    "price": 12000
+  },
+  {
+    "id": 3,
+    "name": "Kerala Nature Package",
+    "duration": "6 Days / 5 Nights",
+    "description": "Experience backwaters, greenery and nature.",
+    "price": 15000
+  },
+  {
+    "id": 4,
+    "name": "Kerala",
+    "duration": "6 Days / 5 Nights",
+    "description": "Experience peaceful backwaters and green landscapes.",
+    "price": 10000
+  }
+]

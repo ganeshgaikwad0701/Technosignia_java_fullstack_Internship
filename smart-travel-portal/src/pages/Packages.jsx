@@ -1,9 +1,14 @@
 
+import PackageList from "../components/PackageList";
+
 function Packages() {
   return (
-    <div className="home">
-      <h1>Tour Packages</h1>
-      <p>Choose the best travel package for your journey.</p>
+    <div className="page">
+      <h1>Our Tour Packages</h1>
+
+      <p>Choose an exciting package for your next journey.</p>
+
+      <PackageList />
     </div>
   );
 }

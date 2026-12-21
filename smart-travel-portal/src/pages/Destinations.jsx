@@ -1,9 +1,14 @@
 
+import DestinationList from "../components/DestinationList";
+
 function Destinations() {
   return (
-   <div className="page">
-      <h1>Explore Destinations</h1>
-      <p>Discover beautiful places around the world.</p>
+    <div className="page">
+      <h1>Explore Beautiful Destinations</h1>
+
+      <p>Choose your next travel destination.</p>
+
+      <DestinationList />
     </div>
   );
 }
