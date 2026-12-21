@@ -276,3 +276,147 @@ footer {
     font-size: 14px;
   }
 }
+
+/* Travel Inquiry Form */
+
+.inquiry-form {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  margin-bottom: 8px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: Arial, sans-serif;
+  outline: none;
+}
+
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+  border-color: #123c69;
+  box-shadow: 0 0 5px rgba(18, 60, 105, 0.15);
+}
+
+.inquiry-form textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.inquiry-form button {
+  width: 100%;
+  background-color: #123c69;
+  padding: 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+
+.inquiry-form button:hover {
+  background-color: #0b2949;
+}
+
+.form-error {
+  color: #dc2626;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.form-success {
+  color: #15803d;
+  font-size: 15px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .inquiry-form {
+    margin: 20px 10px;
+    padding: 20px;
+  }
+}
+
+
+/* Success Message */
+
+.form-success {
+  background-color: #e8f7ed;
+  color: #15803d;
+  padding: 14px;
+  margin-top: 18px;
+  border: 1px solid #b7e4c7;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* Inquiry Page Heading */
+
+.inquiry-page h1 {
+  color: #123c69;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.inquiry-page > p {
+  color: #64748b;
+  font-size: 17px;
+  margin-bottom: 25px;
+}
+
+/* Form Card Enhancement */
+
+.inquiry-form {
+  border: 1px solid #e5eaf0;
+  padding: 35px;
+  max-width: 620px;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(18, 60, 105, 0.10);
+}
+
+.inquiry-form input,
+.inquiry-form select,
+.inquiry-form textarea {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.inquiry-form button {
+  font-weight: bold;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.inquiry-form button:hover {
+  transform: translateY(-2px);
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 8px;
+}
+
+.form-group {
+  min-width: 0;
+}
+
+.form-group input {
+  width: 100%;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
