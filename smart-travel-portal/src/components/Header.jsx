@@ -12,10 +12,11 @@ function Header() {
         <Link to="/packages">Packages</Link>
         <Link to="/favorites">Favorites</Link>
         <Link to="/contact">Contact</Link>
+        <Link to="/about">About</Link>
+
       </nav>
     </header>
   );
 }
 
 export default Header;
-    
