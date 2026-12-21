@@ -5,6 +5,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 
 @Entity
 @Table(name = "student")
@@ -14,9 +16,15 @@ public class Student {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String name;
-    private String email;
-    private String course;
+   @NotBlank(message = "Name is required")
+private String name;
+
+@NotBlank(message = "Email is required")
+@Email(message = "Enter a valid email")
+private String email;
+
+@NotBlank(message = "Course is required")
+private String course;
 
     public Student() {
     }

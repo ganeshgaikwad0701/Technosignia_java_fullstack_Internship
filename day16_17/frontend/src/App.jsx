@@ -3,13 +3,17 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 
 function App() {
+  const API_URL = "http://localhost:8080/api/students";
+
   const [students, setStudents] = useState([]);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [course, setCourse] = useState("");
+  const [editId, setEditId] = useState(null);
 
+  // Fetch all students
   const fetchStudents = () => {
-    axios.get("http://localhost:8080/api/students")
+    axios.get(API_URL)
       .then((response) => {
         setStudents(response.data);
       })
@@ -22,44 +26,89 @@ function App() {
     fetchStudents();
   }, []);
 
+  // Add student
   const addStudent = async (e) => {
     e.preventDefault();
 
     try {
-      const response = await axios.post(
-        "http://localhost:8080/api/students",
-        { name, email, course }
-      );
+      await axios.post(API_URL, { name, email, course });
 
-      console.log("POST Success:", response.data);
       alert("Student added successfully!");
 
-      setName("");
-      setEmail("");
-      setCourse("");
-
+      clearForm();
       fetchStudents();
 
     } catch (error) {
       console.error("POST Error:", error);
-      console.error("Status:", error.response?.status);
-      console.error("Response:", error.response?.data);
-
-      alert(
-        error.response
-          ? `Backend Error: ${error.response.status}`
-          : "Network or CORS Error. Check browser console."
-      );
+      alert("Failed to add student.");
     }
   };
 
+  // Select student for editing
+  const editStudent = (student) => {
+    setEditId(student.id);
+    setName(student.name);
+    setEmail(student.email);
+    setCourse(student.course);
+  };
+
+  // Update student
+  const updateStudent = async (e) => {
+    e.preventDefault();
+
+    try {
+      await axios.put(`${API_URL}/${editId}`, {
+        name,
+        email,
+        course
+      });
+
+      alert("Student updated successfully!");
+
+      clearForm();
+      fetchStudents();
+
+    } catch (error) {
+      console.error("PUT Error:", error);
+      alert("Failed to update student.");
+    }
+  };
+
+  // Delete student
+  const deleteStudent = async (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this student?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+      await axios.delete(`${API_URL}/${id}`);
+
+      alert("Student deleted successfully!");
+      fetchStudents();
+
+    } catch (error) {
+      console.error("DELETE Error:", error);
+      alert("Failed to delete student.");
+    }
+  };
+
+  // Clear form
+  const clearForm = () => {
+    setName("");
+    setEmail("");
+    setCourse("");
+    setEditId(null);
+  };
+
   return (
-    <div>
+    <div style={{ padding: "20px" }}>
       <h1>Student Management System</h1>
 
-      <h2>Add Student</h2>
+      <h2>{editId ? "Edit Student" : "Add Student"}</h2>
 
-      <form onSubmit={addStudent}>
+      <form onSubmit={editId ? updateStudent : addStudent}>
         <input
           type="text"
           placeholder="Enter Name"
@@ -67,6 +116,8 @@ function App() {
           onChange={(e) => setName(e.target.value)}
           required
         />
+
+        <br /><br />
 
         <input
           type="email"
@@ -76,6 +127,8 @@ function App() {
           required
         />
 
+        <br /><br />
+
         <input
           type="text"
           placeholder="Enter Course"
@@ -84,7 +137,17 @@ function App() {
           required
         />
 
-        <button type="submit">Add Student</button>
+        <br /><br />
+
+        <button type="submit">
+          {editId ? "Update Student" : "Add Student"}
+        </button>
+
+        {editId && (
+          <button type="button" onClick={clearForm}>
+            Cancel
+          </button>
+        )}
       </form>
 
       <h2>Student List</h2>
@@ -92,12 +155,26 @@ function App() {
       {students.length === 0 ? (
         <p>No students found.</p>
       ) : (
-        students.map((student) => (
+       students
+  .filter((student) =>
+    student.name.toLowerCase().includes(search.toLowerCase()) ||
+    student.email.toLowerCase().includes(search.toLowerCase())
+  )
+  .map((student) => (
           <div key={student.id}>
             <p>ID: {student.id}</p>
             <p>Name: {student.name}</p>
             <p>Email: {student.email}</p>
             <p>Course: {student.course}</p>
+
+            <button onClick={() => editStudent(student)}>
+              Edit
+            </button>
+
+            <button onClick={() => deleteStudent(student.id)}>
+              Delete
+            </button>
+
             <hr />
           </div>
         ))
