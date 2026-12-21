@@ -10,20 +10,16 @@ function DestinationList() {
   const [budget, setBudget] = useState("All");
 
   const filteredDestinations = destinations.filter((destination) => {
-    // Search functionality
     const matchesSearch =
       destination.name.toLowerCase().includes(search.toLowerCase()) ||
       destination.location.toLowerCase().includes(search.toLowerCase());
 
-    // Category filter
     const matchesCategory =
       category === "All" || destination.category === category;
 
-    // Region filter
     const matchesRegion =
       region === "All" || destination.region === region;
 
-    // Budget filter
     const matchesBudget =
       budget === "All" ||
       (budget === "under7000" && destination.price < 7000) ||
@@ -42,47 +38,48 @@ function DestinationList() {
 
   return (
     <div>
-      {/* Search */}
-      <input
-        type="text"
-        placeholder="Search destination..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
+      {/* Search and Filters */}
+      <div className="destination-controls">
 
-      {/* Category Filter */}
-      <select
-        value={category}
-        onChange={(e) => setCategory(e.target.value)}
-      >
-        <option value="All">All Categories</option>
-        <option value="Beach">Beach</option>
-        <option value="Mountain">Mountain</option>
-        <option value="Historical">Historical</option>
-        <option value="Nature">Nature</option>
-      </select>
+        <input
+          type="text"
+          placeholder="Search destination..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
 
-      {/* Region Filter */}
-      <select
-        value={region}
-        onChange={(e) => setRegion(e.target.value)}
-      >
-        <option value="All">All Regions</option>
-        <option value="West India">West India</option>
-        <option value="North India">North India</option>
-        <option value="South India">South India</option>
-      </select>
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+        >
+          <option value="All">All Categories</option>
+          <option value="Beach">Beach</option>
+          <option value="Mountain">Mountain</option>
+          <option value="Historical">Historical</option>
+          <option value="Nature">Nature</option>
+        </select>
 
-      {/* Budget Filter */}
-      <select
-        value={budget}
-        onChange={(e) => setBudget(e.target.value)}
-      >
-        <option value="All">All Budgets</option>
-        <option value="under7000">Below ₹7,000</option>
-        <option value="7000-10000">₹7,000 - ₹10,000</option>
-        <option value="above10000">Above ₹10,000</option>
-      </select>
+        <select
+          value={region}
+          onChange={(e) => setRegion(e.target.value)}
+        >
+          <option value="All">All Regions</option>
+          <option value="West India">West India</option>
+          <option value="North India">North India</option>
+          <option value="South India">South India</option>
+        </select>
+
+        <select
+          value={budget}
+          onChange={(e) => setBudget(e.target.value)}
+        >
+          <option value="All">All Budgets</option>
+          <option value="under7000">Below ₹7,000</option>
+          <option value="7000-10000">₹7,000 - ₹10,000</option>
+          <option value="above10000">Above ₹10,000</option>
+        </select>
+
+      </div>
 
       {/* Destination Cards */}
       <div className="destination-list">
