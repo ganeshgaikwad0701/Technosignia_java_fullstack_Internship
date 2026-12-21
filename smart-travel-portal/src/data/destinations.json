@@ -6,7 +6,9 @@
     "location": "India",
     "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
     "description": "Enjoy beautiful beaches, sunsets and water activities.",
-    "price": 8000
+    "price": 8000,
+     "category": "Beach",
+  "region": "West India"
   },
   {
     "id": 2,
@@ -14,7 +16,9 @@
     "location": "Himachal Pradesh, India",
     "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23",
     "description": "Explore mountains, snow and beautiful valleys.",
-    "price": 12000
+    "price": 12000,
+    "category": "Mountain",
+    "region": "North India"
   },
   {
     "id": 3,
@@ -22,7 +26,9 @@
     "location": "Rajasthan, India",
     "image": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a",
     "description": "Discover royal palaces, forts and Indian culture.",
-    "price": 6500
+    "price": 6500,
+     "category": "Historical",
+    "region":"North India"
   },
   {
     "id": 4,
@@ -30,6 +36,8 @@
     "location": "India",
     "image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944",
     "description": "Experience peaceful backwaters and green landscapes.",
-    "price": 10000
+    "price": 10000,
+     "category":"Nature" ,
+    "region":"South India"
   }
 ]
