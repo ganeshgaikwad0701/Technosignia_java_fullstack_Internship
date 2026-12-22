@@ -7,8 +7,17 @@
     "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2",
     "description": "Enjoy beautiful beaches, sunsets and water activities.",
     "price": 8000,
-     "category": "Beach",
-  "region": "West India"
+    "category": "Beach",
+    "region": "West India",
+    "attractions": [
+      "Baga Beach",
+      "Calangute Beach",
+      "Fort Aguada",
+      "Dudhsagar Waterfalls"
+    ],
+    "bestTime": "November to February",
+    "estimatedBudget": "₹8,000 - ₹12,000",
+    "travelInfo": "Reach Goa by train, bus or flight. Local transport includes taxis and rental scooters."
   },
   {
     "id": 2,
@@ -18,7 +27,16 @@
     "description": "Explore mountains, snow and beautiful valleys.",
     "price": 12000,
     "category": "Mountain",
-    "region": "North India"
+    "region": "North India",
+    "attractions": [
+      "Solang Valley",
+      "Rohtang Pass",
+      "Hadimba Temple",
+      "Old Manali"
+    ],
+    "bestTime": "March to June and December to February",
+    "estimatedBudget": "₹12,000 - ₹18,000",
+    "travelInfo": "Reach Manali by bus or taxi from Delhi or Chandigarh. The nearest airport is Bhuntar."
   },
   {
     "id": 3,
@@ -27,8 +45,17 @@
     "image": "https://images.unsplash.com/photo-1599661046827-dacff0c0f09a",
     "description": "Discover royal palaces, forts and Indian culture.",
     "price": 6500,
-     "category": "Historical",
-    "region":"North India"
+    "category": "Historical",
+    "region": "North India",
+    "attractions": [
+      "Hawa Mahal",
+      "Amber Fort",
+      "City Palace",
+      "Jantar Mantar"
+    ],
+    "bestTime": "October to March",
+    "estimatedBudget": "₹6,500 - ₹10,000",
+    "travelInfo": "Jaipur is accessible by train, bus and flight. Local transport includes buses, autos and taxis."
   },
   {
     "id": 4,
@@ -37,7 +64,16 @@
     "image": "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944",
     "description": "Experience peaceful backwaters and green landscapes.",
     "price": 10000,
-     "category":"Nature" ,
-    "region":"South India"
+    "category": "Nature",
+    "region": "South India",
+    "attractions": [
+      "Alleppey Backwaters",
+      "Munnar",
+      "Thekkady",
+      "Kovalam Beach"
+    ],
+    "bestTime": "September to March",
+    "estimatedBudget": "₹10,000 - ₹15,000",
+    "travelInfo": "Kerala is accessible by train and flight. Boats, buses and taxis are available for local travel."
   }
 ]

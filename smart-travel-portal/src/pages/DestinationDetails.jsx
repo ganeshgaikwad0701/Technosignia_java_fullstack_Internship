@@ -9,11 +9,16 @@ function DestinationDetails() {
     (item) => String(item.id) === id
   );
 
+  // Conditional Rendering
   if (!destination) {
     return (
       <div className="page">
         <h1>Destination Not Found</h1>
-        <Link to="/destinations">Back to Destinations</Link>
+        <p>Sorry, this destination does not exist.</p>
+
+        <Link to="/destinations" className="explore-btn">
+          Back to Destinations
+        </Link>
       </div>
     );
   }
@@ -25,12 +30,32 @@ function DestinationDetails() {
       <img
         src={destination.image}
         alt={destination.name}
-        style={{ width: "100%", maxWidth: "700px", borderRadius: "12px" }}
+        style={{
+          width: "100%",
+          maxWidth: "700px",
+          borderRadius: "12px"
+        }}
       />
 
-      <h3>{destination.location}</h3>
+      <h3>Location: {destination.location}</h3>
+
       <p>{destination.description}</p>
-      <h3>Estimated Price: ₹{destination.price}</h3>
+
+      <h2>Tourist Attractions</h2>
+      <ul>
+        {destination.attractions.map((place, index) => (
+          <li key={index}>{place}</li>
+        ))}
+      </ul>
+
+      <h2>Best Time to Visit</h2>
+      <p>{destination.bestTime}</p>
+
+      <h2>Estimated Budget</h2>
+      <p>{destination.estimatedBudget}</p>
+
+      <h2>Travel Information</h2>
+      <p>{destination.travelInfo}</p>
 
       <Link to="/destinations" className="explore-btn">
         Back to Destinations
